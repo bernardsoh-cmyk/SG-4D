@@ -27,7 +27,13 @@
 window.SGData = (function () {
   'use strict';
 
-  var FEED_URL = 'https://bernardsoh-cmyk.github.io/SG-4D/data/history.json';
+  /* raw.githubusercontent, not GitHub Pages. Pages has to be switched on by
+   * hand per repo, and that step was missed when this moved accounts - the
+   * feed 404'd for seven weeks while the cron happily kept committing results
+   * nobody could read. raw serves the same file straight off the branch with
+   * Access-Control-Allow-Origin: *, so there is no setup step left to forget.
+   * Its 5-minute CDN cache sits well inside the 30 minutes we cache anyway. */
+  var FEED_URL = 'https://raw.githubusercontent.com/bernardsoh-cmyk/SG-4D/main/data/history.json';
   var SEED_URL = './data/history.json';
   var CACHE_KEY = 'sg4d.history.v2';        // v2: multi-game shape
   var FRESH_MS = 30 * 60 * 1000;
